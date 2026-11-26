@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" role="img" aria-labelledby="title desc">
+  <title id="title">OPS의 너비 우선 탐색: 후보 확장, 가지치기, 완성 경로 저장</title>
+  <desc id="desc">초기 입력 구간에서 다항식 합성 후보를 생성하고 OPD의 비용과 ERE의 출력 범위로 평가한다. 가지치기 후 남은 후보에 다항식을 한 단계씩 추가하며 확장한다. 목표 정밀도를 만족한 경로는 저장해 현재 최저 비용을 갱신하고, 남은 후보는 확장과 가지치기를 반복한다. 회색 후보는 제거되어 더 이상 확장하지 않는다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker>
+    <marker id="red-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#dc2626"/></marker>
+    <style>
+      text { font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP', sans-serif; fill: #0f172a; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .note { font-size: 16px; fill: #475569; }
+      .muted { fill: #94a3b8; }
+      .red { fill: #b91c1c; }
+      .candidate { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
+      .prune { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; }
+      .edge { fill: none; stroke: #64748b; stroke-width: 1.8; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1240" height="860" rx="16" fill="#ffffff"/>
+
+  <rect x="470" y="76" width="280" height="66" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="610" y="104" text-anchor="middle" class="label">초기 입력 구간</text>
+  <text x="610" y="129" text-anchor="middle" class="note">조회 대상 범위 · 목표 정밀도</text>
+
+  <text x="30" y="195" class="label">후보 확장</text>
+  <text x="30" y="220" class="note">다항식 추가</text>
+  <text x="30" y="244" class="note">OPD 비용 · ERE 범위</text>
+  <path d="M610 142 L300 202" class="edge"/>
+  <path d="M610 142 L510 202" class="edge"/>
+  <path d="M610 142 L720 202" class="edge"/>
+  <path d="M610 142 L930 202" class="edge"/>
+  <rect x="220" y="202" width="160" height="62" rx="8" class="candidate"/>
+  <rect x="430" y="202" width="160" height="62" rx="8" class="candidate"/>
+  <rect x="640" y="202" width="160" height="62" rx="8" class="candidate"/>
+  <rect x="850" y="202" width="160" height="62" rx="8" class="candidate"/>
+  <text x="300" y="229" text-anchor="middle" class="label">후보 A</text>
+  <text x="510" y="229" text-anchor="middle" class="label">후보 B</text>
+  <text x="720" y="229" text-anchor="middle" class="label">후보 C</text>
+  <text x="930" y="229" text-anchor="middle" class="label">후보 D</text>
+  <text x="300" y="252" text-anchor="middle" class="note">다항식 1단계</text>
+  <text x="510" y="252" text-anchor="middle" class="note">다항식 1단계</text>
+  <text x="720" y="252" text-anchor="middle" class="note">다항식 1단계</text>
+  <text x="930" y="252" text-anchor="middle" class="note">다항식 1단계</text>
+  <text x="1040" y="239" class="label">…</text>
+
+  <path d="M300 264 V300" class="edge"/>
+  <path d="M510 264 V300" class="edge"/>
+  <path d="M720 264 V300" class="edge"/>
+  <path d="M930 264 V300" class="edge"/>
+  <text x="30" y="333" class="label">가지치기</text>
+  <rect x="220" y="300" width="790" height="62" rx="8" class="prune"/>
+  <text x="615" y="326" text-anchor="middle" class="label">비용·출력 범위로 가지치기</text>
+  <text x="615" y="350" text-anchor="middle" class="note">현재 최선의 완성 경로 및 다른 후보와 비교</text>
+
+  <path d="M510 362 V403" class="edge"/>
+  <path d="M720 362 V403" class="edge"/>
+  <path d="M930 362 V403" class="edge"/>
+  <rect x="220" y="403" width="160" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="300" y="430" text-anchor="middle" class="label muted">후보 A</text>
+  <text x="300" y="453" text-anchor="middle" class="note muted">제거 · 확장 중단</text>
+  <rect x="430" y="403" width="160" height="62" rx="8" class="candidate"/>
+  <rect x="640" y="403" width="160" height="62" rx="8" class="candidate"/>
+  <rect x="850" y="403" width="160" height="62" rx="8" class="candidate"/>
+  <text x="510" y="441" text-anchor="middle" class="label">후보 B</text>
+  <text x="720" y="441" text-anchor="middle" class="label">후보 C</text>
+  <text x="930" y="441" text-anchor="middle" class="label">후보 D</text>
+  <text x="1040" y="441" class="label">…</text>
+
+  <text x="30" y="523" class="label">후보 확장</text>
+  <text x="30" y="548" class="note">다항식 한 단계 추가</text>
+  <text x="30" y="572" class="note">OPD 비용 · ERE 범위</text>
+  <path d="M510 465 L305 557" class="edge"/>
+  <path d="M510 465 L410 557" class="edge"/>
+  <path d="M720 465 L515 557" class="edge"/>
+  <path d="M720 465 L620 557" class="edge"/>
+  <path d="M930 465 L725 557" class="edge"/>
+  <path d="M930 465 L830 557" class="edge"/>
+  <path d="M930 465 L965 557" class="edge"/>
+  <rect x="260" y="557" width="90" height="62" rx="7" class="candidate"/>
+  <rect x="365" y="557" width="90" height="62" rx="7" class="candidate"/>
+  <rect x="470" y="557" width="90" height="62" rx="7" class="candidate"/>
+  <rect x="575" y="557" width="90" height="62" rx="7" class="candidate"/>
+  <rect x="680" y="557" width="90" height="62" rx="7" class="candidate"/>
+  <rect x="785" y="557" width="90" height="62" rx="7" class="candidate"/>
+  <text x="305" y="584" text-anchor="middle" class="body">후보</text>
+  <text x="410" y="584" text-anchor="middle" class="body">후보</text>
+  <text x="515" y="584" text-anchor="middle" class="body">후보</text>
+  <text x="620" y="584" text-anchor="middle" class="body">후보</text>
+  <text x="725" y="584" text-anchor="middle" class="body">후보</text>
+  <text x="830" y="584" text-anchor="middle" class="body">후보</text>
+  <text x="305" y="607" text-anchor="middle" class="note">2단계</text>
+  <text x="410" y="607" text-anchor="middle" class="note">2단계</text>
+  <text x="515" y="607" text-anchor="middle" class="note">2단계</text>
+  <text x="620" y="607" text-anchor="middle" class="note">2단계</text>
+  <text x="725" y="607" text-anchor="middle" class="note">2단계</text>
+  <text x="830" y="607" text-anchor="middle" class="note">2단계</text>
+
+  <rect x="900" y="557" width="130" height="62" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="965" y="583" text-anchor="middle" class="label red">완성 경로</text>
+  <text x="965" y="607" text-anchor="middle" class="note red">정밀도 만족</text>
+  <path d="M1030 588 H1063" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#red-arrow)"/>
+  <rect x="1065" y="557" width="150" height="62" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="1140" y="583" text-anchor="middle" class="label">경로 저장</text>
+  <text x="1140" y="607" text-anchor="middle" class="note">최저 비용 갱신</text>
+
+  <path d="M305 619 V665" class="edge"/>
+  <path d="M410 619 V665" class="edge"/>
+  <path d="M515 619 V665" class="edge"/>
+  <path d="M620 619 V665" class="edge"/>
+  <path d="M725 619 V665" class="edge"/>
+  <path d="M830 619 V665" class="edge"/>
+  <text x="30" y="700" class="label">가지치기</text>
+  <rect x="220" y="665" width="790" height="62" rx="8" class="prune"/>
+  <text x="615" y="692" text-anchor="middle" class="label">비용·출력 범위로 가지치기</text>
+  <text x="615" y="715" text-anchor="middle" class="note">저장한 최선 경로의 비용도 비교 기준으로 사용</text>
+  <path d="M615 727 V759" class="edge"/>
+  <text x="615" y="788" text-anchor="middle" class="label">남은 후보로 확장·가지치기 반복</text>
+  <text x="615" y="813" text-anchor="middle" class="note">더 확장할 후보가 없으면 저장한 경로 중 최저 비용 경로 선택</text>
+  <text x="30" y="846" class="note">후보 = 현재까지 선택한 다항식의 합성 경로 · 회색 = 제거된 후보 · 빨간색 = 목표 정밀도를 만족한 경로</text>
+</svg>
